@@ -1,0 +1,45 @@
+{
+  "subscription": "test-subscription",
+  "users": [
+    {
+      "name": "developer-user",
+      "roles": ["Reader"],
+      "mfa_enabled": false,
+      "risk": "low"
+    },
+    {
+      "name": "contractor-user",
+      "roles": ["Owner"],
+      "mfa_enabled": false,
+      "risk": "critical"
+    },
+    {
+      "name": "security-analyst",
+      "roles": ["Security Reader"],
+      "mfa_enabled": true,
+      "risk": "low"
+    }
+  ],
+  "service_principals": [
+    {
+      "name": "reporting-app",
+      "roles": ["Reader"],
+      "secret_age_days": 30,
+      "risk": "low"
+    },
+    {
+      "name": "automation-app",
+      "roles": ["Contributor", "User Access Administrator"],
+      "secret_age_days": 400,
+      "risk": "critical"
+    }
+  ],
+  "storage_accounts": [
+    {
+      "name": "labstorageaccount",
+      "public_access": true,
+      "encryption_enabled": true,
+      "risk": "critical"
+    }
+  ]
+}

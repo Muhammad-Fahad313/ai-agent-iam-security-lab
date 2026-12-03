@@ -1,0 +1,6 @@
+Check IAM security risks in Azure.
+Find users without MFA.
+Identify over-permissive roles.
+Find public storage accounts.
+Recommend least-privilege remediation.
+Create an IAM security report.

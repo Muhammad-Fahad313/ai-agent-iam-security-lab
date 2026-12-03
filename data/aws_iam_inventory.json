@@ -1,0 +1,41 @@
+{
+  "account": "test-account",
+  "users": [
+    {
+      "name": "developer-user",
+      "policies": ["AmazonS3ReadOnlyAccess"],
+      "mfa_enabled": true,
+      "access_keys": 1,
+      "risk": "low"
+    },
+    {
+      "name": "admin-user",
+      "policies": ["AdministratorAccess"],
+      "mfa_enabled": false,
+      "access_keys": 2,
+      "risk": "critical"
+    }
+  ],
+  "roles": [
+    {
+      "name": "lambda-read-role",
+      "trusted_principal": "lambda.amazonaws.com",
+      "policies": ["AmazonS3ReadOnlyAccess"],
+      "risk": "low"
+    },
+    {
+      "name": "external-access-role",
+      "trusted_principal": "arn:aws:iam::123456789012:root",
+      "policies": ["AdministratorAccess"],
+      "risk": "critical"
+    }
+  ],
+  "s3_buckets": [
+    {
+      "name": "lab-public-bucket",
+      "public_access": true,
+      "encryption_enabled": false,
+      "risk": "critical"
+    }
+  ]
+}
